@@ -1,5 +1,5 @@
 cask "pluton-agent" do
-  version "0.15.0"
+  version "0.16.0"
 
   # A license key is required to download the Pluton Agent from the CDN.
   # A JSON configuration file (from the Pluton dashboard) is required on first install only.
@@ -14,13 +14,13 @@ cask "pluton-agent" do
   #   brew upgrade pluton-agent
 
   on_arm do
-    sha256 "fc7aa511e5317cfeb84fb07d5e9c7ce9497b005e243f908f376fd720697131f2"
+    sha256 "e30c1aa71b5e17c798d8e84745d31fd03bede41ddb859ad7bad2837c5cef88e0"
     url "https://dl.usepluton.com/agent/releases/#{version}/pluton-agent-#{version}-darwin-arm64.tar.gz?license=#{ENV["HOMEBREW_PLUTON_AGENT_LICENSE"]}",
         header: "X-License-Key: #{ENV["HOMEBREW_PLUTON_AGENT_LICENSE"]}"
   end
 
   on_intel do
-    sha256 "02637d20daf8ceb0836bd378d3902684499464e91406eb49ef5a23ce80cc6f66"
+    sha256 "476b46abdaa1d8f3236c2e43512688eb329e2019339fa588e58e5ee2040e9182"
     url "https://dl.usepluton.com/agent/releases/#{version}/pluton-agent-#{version}-darwin-amd64.tar.gz?license=#{ENV["HOMEBREW_PLUTON_AGENT_LICENSE"]}",
         header: "X-License-Key: #{ENV["HOMEBREW_PLUTON_AGENT_LICENSE"]}"
   end
