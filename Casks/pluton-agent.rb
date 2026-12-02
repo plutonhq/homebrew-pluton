@@ -14,13 +14,13 @@ cask "pluton-agent" do
   #   brew upgrade pluton-agent
 
   on_arm do
-    sha256 "e30c1aa71b5e17c798d8e84745d31fd03bede41ddb859ad7bad2837c5cef88e0"
+    sha256 "375c09ebfbf64d36005dd9cc452b63fce8a89cf6f5775a65af649aed1171a308"
     url "https://dl.usepluton.com/agent/releases/#{version}/pluton-agent-#{version}-darwin-arm64.tar.gz?license=#{ENV["HOMEBREW_PLUTON_AGENT_LICENSE"]}",
         header: "X-License-Key: #{ENV["HOMEBREW_PLUTON_AGENT_LICENSE"]}"
   end
 
   on_intel do
-    sha256 "476b46abdaa1d8f3236c2e43512688eb329e2019339fa588e58e5ee2040e9182"
+    sha256 "abcb1711c4a60f37414b2830fcfb7e6408a351d70d3cbf0cf65f7b9e0cb39e62"
     url "https://dl.usepluton.com/agent/releases/#{version}/pluton-agent-#{version}-darwin-amd64.tar.gz?license=#{ENV["HOMEBREW_PLUTON_AGENT_LICENSE"]}",
         header: "X-License-Key: #{ENV["HOMEBREW_PLUTON_AGENT_LICENSE"]}"
   end
