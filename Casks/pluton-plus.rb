@@ -1,40 +1,40 @@
-cask "pluton-biz" do
+cask "pluton-plus" do
   version "0.1.0"
 
-  # License key is required to download Pluton BIZ from the CDN.
+  # License key is required to download Pluton PLUS from the CDN.
   # Set the environment variable before installing:
-  #   export HOMEBREW_PLUTON_BIZ_LICENSE="YOUR_LICENSE_KEY"
-  #   brew install plutonhq/pluton/pluton-biz
+  #   export HOMEBREW_PLUTON_PLUS_LICENSE="YOUR_LICENSE_KEY"
+  #   brew install plutonhq/pluton/pluton-plus
 
   on_arm do
     sha256 "0000000000000000000000000000000000000000000000000000000000000000"
-    url "https://dl.usepluton.com/server-biz/releases/#{version}/pluton-biz-macos-arm64.tar.gz?license=#{ENV["HOMEBREW_PLUTON_BIZ_LICENSE"]}",
-        header: "X-License-Key: #{ENV["HOMEBREW_PLUTON_BIZ_LICENSE"]}"
+    url "https://dl.usepluton.com/server-plus/releases/#{version}/pluton-plus-macos-arm64.tar.gz?license=#{ENV["HOMEBREW_PLUTON_PLUS_LICENSE"]}",
+        header: "X-License-Key: #{ENV["HOMEBREW_PLUTON_PLUS_LICENSE"]}"
   end
 
   on_intel do
     sha256 "0000000000000000000000000000000000000000000000000000000000000000"
-    url "https://dl.usepluton.com/server-biz/releases/#{version}/pluton-biz-macos-x64.tar.gz?license=#{ENV["HOMEBREW_PLUTON_BIZ_LICENSE"]}",
-        header: "X-License-Key: #{ENV["HOMEBREW_PLUTON_BIZ_LICENSE"]}"
+    url "https://dl.usepluton.com/server-plus/releases/#{version}/pluton-plus-macos-x64.tar.gz?license=#{ENV["HOMEBREW_PLUTON_PLUS_LICENSE"]}",
+        header: "X-License-Key: #{ENV["HOMEBREW_PLUTON_PLUS_LICENSE"]}"
   end
 
-  name "Pluton BIZ"
-  desc "Self-hosted backup automation software (BIZ edition)"
+  name "Pluton PLUS"
+  desc "Self-hosted backup automation software (PLUS edition)"
   homepage "https://usepluton.com"
 
   depends_on macos: ">= :monterey"
 
   # Preflight: validate that the license key env var is set before attempting download
   preflight do
-    license_key = ENV["HOMEBREW_PLUTON_BIZ_LICENSE"]
+    license_key = ENV["HOMEBREW_PLUTON_PLUS_LICENSE"]
     if license_key.nil? || license_key.strip.empty?
       raise <<~EOS
-        Pluton BIZ requires a license key to install.
+        Pluton PLUS requires a license key to install.
 
-        Please set the HOMEBREW_PLUTON_BIZ_LICENSE environment variable:
+        Please set the HOMEBREW_PLUTON_PLUS_LICENSE environment variable:
 
-          export HOMEBREW_PLUTON_BIZ_LICENSE="YOUR_LICENSE_KEY"
-          brew install plutonhq/pluton/pluton-biz
+          export HOMEBREW_PLUTON_PLUS_LICENSE="YOUR_LICENSE_KEY"
+          brew install plutonhq/pluton/pluton-plus
 
         You can find your license key at: https://usepluton.com/account
       EOS
@@ -45,9 +45,9 @@ cask "pluton-biz" do
   postflight do
     # Determine the extracted directory (arm64 or x64)
     extracted_dir = if Hardware::CPU.arm?
-      "#{staged_path}/pluton-biz-macos-arm64"
+      "#{staged_path}/pluton-plus-macos-arm64"
     else
-      "#{staged_path}/pluton-biz-macos-x64"
+      "#{staged_path}/pluton-plus-macos-x64"
     end
 
     # Create install directory
@@ -206,7 +206,7 @@ cask "pluton-biz" do
       trash:  "/var/lib/pluton"
 
   caveats <<~EOS
-    Pluton BIZ has been installed and the background service is running.
+    Pluton PLUS has been installed and the background service is running.
 
     Access the dashboard at: http://localhost:5173
 
@@ -227,6 +227,6 @@ cask "pluton-biz" do
 
     Logs: /var/lib/pluton/logs/
 
-    To fully uninstall and remove all data:  brew uninstall --zap pluton-biz
+    To fully uninstall and remove all data:  brew uninstall --zap pluton-plus
   EOS
 end
