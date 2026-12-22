@@ -7,13 +7,13 @@ cask "pluton-pro" do
   #   brew install plutonhq/pluton/pluton-pro
 
   on_arm do
-    sha256 "830abbff8cf4f620b92ae47377b227316790973e768e4fd7ed4516d145e05331"
+    sha256 "4aa76fb13904ba25fd39eda91a0a1f4c06d328efe452940f5d282f4407d51612"
     url "https://dl.usepluton.com/server-pro/releases/#{version}/pluton-pro-macos-arm64.tar.gz?license=#{ENV["HOMEBREW_PLUTON_PRO_LICENSE"]}",
         header: "X-License-Key: #{ENV["HOMEBREW_PLUTON_PRO_LICENSE"]}"
   end
 
   on_intel do
-    sha256 "d8bc140a0325d6eb6ab6a31b2912150af45bf5826820665818029ac48581fd31"
+    sha256 "aa669aa909afbbbc44808a7092db313408e1bb328cc8f40835779df737e61e43"
     url "https://dl.usepluton.com/server-pro/releases/#{version}/pluton-pro-macos-x64.tar.gz?license=#{ENV["HOMEBREW_PLUTON_PRO_LICENSE"]}",
         header: "X-License-Key: #{ENV["HOMEBREW_PLUTON_PRO_LICENSE"]}"
   end
