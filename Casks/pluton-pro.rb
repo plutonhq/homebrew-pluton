@@ -1,5 +1,5 @@
 cask "pluton-pro" do
-  version "0.25.0"
+  version "0.26.0"
 
   # License key is required to download Pluton PRO from the CDN.
   # Set the environment variable before installing:
@@ -7,13 +7,13 @@ cask "pluton-pro" do
   #   brew install plutonhq/pluton/pluton-pro
 
   on_arm do
-    sha256 "c31fbcd56adc563023a2266dfe11a27d27ba6ed313a427fb1f278f1cfa157937"
+    sha256 "830abbff8cf4f620b92ae47377b227316790973e768e4fd7ed4516d145e05331"
     url "https://dl.usepluton.com/server-pro/releases/#{version}/pluton-pro-macos-arm64.tar.gz?license=#{ENV["HOMEBREW_PLUTON_PRO_LICENSE"]}",
         header: "X-License-Key: #{ENV["HOMEBREW_PLUTON_PRO_LICENSE"]}"
   end
 
   on_intel do
-    sha256 "bd69b9cbb576c3514c10b4ec0e6436373bc0e1535df26227b8fe7e158d014106"
+    sha256 "d8bc140a0325d6eb6ab6a31b2912150af45bf5826820665818029ac48581fd31"
     url "https://dl.usepluton.com/server-pro/releases/#{version}/pluton-pro-macos-x64.tar.gz?license=#{ENV["HOMEBREW_PLUTON_PRO_LICENSE"]}",
         header: "X-License-Key: #{ENV["HOMEBREW_PLUTON_PRO_LICENSE"]}"
   end
