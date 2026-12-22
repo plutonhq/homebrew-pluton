@@ -1,14 +1,14 @@
 cask "pluton" do
-  version "0.25.0"
+  version "0.26.0"
 
   on_arm do
-    sha256 "b0f95335b6bb8456838f7ed5f35ca7a2853e2f87b28d5c1dfad7a7484c556ef2"
+    sha256 "ff94e30f021ae2fec30d4f6f44cc8c566b24f814592c591c33976257c1be611d"
     url "https://github.com/plutonhq/pluton/releases/download/pluton-v#{version}/pluton-macos-arm64.tar.gz",
         verified: "github.com/plutonhq/pluton/"
   end
 
   on_intel do
-    sha256 "8ef6a076e73eb503c3282a3614d95f422a688cfb99ba7b2a4348b916d09375bf"
+    sha256 "7683c1abe46fb0e30c6a7dbf8c88f550dd1b8698d934f40025006ff39f3ef3d4"
     url "https://github.com/plutonhq/pluton/releases/download/pluton-v#{version}/pluton-macos-x64.tar.gz",
         verified: "github.com/plutonhq/pluton/"
   end
